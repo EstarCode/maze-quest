@@ -16,12 +16,12 @@
 
 ## 📖 Overview
 
-MazeQuest is a text-based maze game featuring a player navigating through a maze while collecting items and avoiding AI-controlled ghosts. This project showcases professional software engineering principles including **SOLID design patterns**, **clean architecture**, and **comprehensive testing**.
+MazeQuest is a text-based maze game featuring a player navigating through a maze while collecting items and avoiding ghost entities. This project showcases professional software engineering principles including **SOLID design patterns**, **clean architecture**, and **comprehensive testing**.
 
 ### Key Highlights
 
 - 🏗️ **Clean Architecture** - Layered design with clear separation of concerns
-- 🎯 **Strategy Pattern** - Pluggable AI behaviors for ghost movement
+- 🎯 **Strategy Pattern** - Pluggable movement behaviors for ghost entities
 - 🧪 **40+ Unit Tests** - Comprehensive test coverage including robustness and solvability tests
 - 🔄 **Deterministic Testing** - Reproducible game behavior with seed support
 - 📦 **Zero Dependencies** - Pure Java implementation (tests require JUnit 4)
@@ -32,14 +32,14 @@ MazeQuest is a text-based maze game featuring a player navigating through a maze
 
 ### Gameplay
 - 🎮 **Player Control** - Navigate using WASD keys
-- 👻 **Smart AI** - Ghosts with chase and random movement strategies
+- 👻 **Ghost Movement** - Chase and random movement strategies
 - 💎 **Collectibles** - Coins (10 points) and gems (50 points)
 - 🏆 **Win Condition** - Collect all items without getting caught
 - 🔄 **Restart** - Quick restart functionality
 
 ### Technical
 - 🧩 **Modular Design** - Clean package structure following Java conventions
-- 🎲 **Configurable AI** - Level files specify ghost behaviors (C=chase, R=random, G=legacy)
+- 🎲 **Configurable Strategies** - Level files specify ghost behaviors (C=chase, R=random, G=legacy)
 - 🔬 **Testable** - Deterministic mode with seed support for reproducible testing
 - 📊 **Performance** - Simulation mode runs 1,000+ games for statistical analysis
 
@@ -94,7 +94,7 @@ mazequest/
 ├── controller/   # Game rules and state management (Application Layer)
 ├── level/        # Level loading and validation (Infrastructure Layer)
 ├── model/        # Domain entities and game logic (Domain Layer)
-└── strategy/     # AI movement strategies (Strategy Pattern)
+└── strategy/     # Movement strategies (Strategy Pattern)
 ```
 
 ### Design Patterns
@@ -227,7 +227,7 @@ MazeQuest/
 │       ├── controller/   # Game controller
 │       ├── level/        # Level loading
 │       ├── model/        # Core domain
-│       └── strategy/     # AI strategies
+│       └── strategy/     # Movement strategies
 ├── test/
 │   └── mazequest/        # Unit tests
 ├── resources/
