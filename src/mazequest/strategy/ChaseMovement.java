@@ -7,8 +7,10 @@ import mazequest.model.MovementStrategy;
 import mazequest.model.Player;
 import mazequest.model.Position;
 
-/** Greedy chase: moves toward player using Manhattan distance. */
+/** Greedy chase strategy using Manhattan distance. */
 public class ChaseMovement implements MovementStrategy {
+    
+    // Selects walkable neighbor closest to player; ties broken by order: up, left, down, right.
     @Override
     public Position nextPosition(Ghost ghost, Maze maze, Player player) {
         List<Position> options = maze.getWalkableNeighbors(ghost.getPosition());

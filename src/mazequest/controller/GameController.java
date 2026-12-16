@@ -18,10 +18,12 @@ public class GameController {
     private Level level;
     private GameState state;
 
+    // Creates game controller with random ghost behavior.
     public GameController(List<String> layout) throws LevelLoadException {
         this(layout, null);
     }
 
+    // Creates game controller with optional deterministic behavior via seed.
     public GameController(List<String> layout, Long seed) throws LevelLoadException {
         this.loader = new LevelLoader();
         this.layout = layout;
@@ -30,6 +32,7 @@ public class GameController {
         this.state = GameState.RUNNING;
     }
 
+    // Executes one turn: player move, item collection, ghost movement, state check.
     public void handleMove(Direction direction) {
         if (state != GameState.RUNNING) return;
         if (!level.getPlayer().tryMove(direction, level.getMaze())) return;
@@ -44,6 +47,7 @@ public class GameController {
         else if (isGameWon()) state = GameState.WON;
     }
 
+    // Reloads level from original layout and resets to RUNNING state.
     public void restart() throws LevelLoadException {
         this.level = seed != null ? loader.load(layout, seed) : loader.load(layout);
         this.state = GameState.RUNNING;

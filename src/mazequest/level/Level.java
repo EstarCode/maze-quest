@@ -18,6 +18,7 @@ public class Level {
     private final List<Ghost> ghosts;
     private final List<Item> items;
 
+    // Creates level with specified entities; defensive copies made.
     public Level(Maze maze, Player player, List<Ghost> ghosts, List<Item> items) {
         this.maze = Objects.requireNonNull(maze, "maze");
         this.player = Objects.requireNonNull(player, "player");
@@ -25,6 +26,7 @@ public class Level {
         this.items = new ArrayList<>(Objects.requireNonNull(items, "items"));
     }
 
+    // Finds uncollected item at specified position.
     public Optional<Item> getItemAt(Position position) {
         Objects.requireNonNull(position, "position");
         for (Item item : items) {

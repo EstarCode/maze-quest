@@ -12,6 +12,7 @@ public abstract class GameEntity {
 
     protected void setPosition(Position position) { this.position = position; }
 
+    // Attempts to move entity to target position if walkable.
     protected boolean tryMoveTo(Position target, Maze maze) {
         if (!maze.isWalkable(target)) return false;
         setPosition(target);

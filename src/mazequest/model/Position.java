@@ -1,6 +1,6 @@
 package mazequest.model;
 
-/** Immutable cell position (row, column). */
+/** Immutable cell position using row and column coordinates. */
 public final class Position {
     private final int row;
     private final int col;
@@ -13,6 +13,7 @@ public final class Position {
     public int getRow() { return row; }
     public int getCol() { return col; }
 
+    // Returns new position moved one cell in given direction.
     public Position translate(Direction direction) {
         return new Position(row + direction.getRowDelta(), col + direction.getColDelta());
     }

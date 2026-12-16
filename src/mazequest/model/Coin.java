@@ -1,6 +1,6 @@
 package mazequest.model;
 
-/** A coin worth 10 points. */
+/** Coin collectible worth 10 points. */
 public class Coin extends Item {
     private static final int VALUE = 10;
 
@@ -12,6 +12,5 @@ public class Coin extends Item {
     @Override
     public char getSymbol() { return 'o'; }
 
-    /** Returns the point value of a coin. */
     public static int getValue() { return VALUE; }
 }

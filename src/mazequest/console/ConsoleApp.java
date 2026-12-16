@@ -14,7 +14,7 @@ import mazequest.model.Maze;
 import mazequest.model.Player;
 import mazequest.model.Position;
 
-/** Text-based UI: w/a/s/d to move, r to restart, q to quit. */
+// Text-based UI: w/a/s/d to move, r to restart, q to quit.
 public class ConsoleApp {
 
     public static void main(String[] args) {

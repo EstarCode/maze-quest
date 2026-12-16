@@ -18,7 +18,7 @@ import mazequest.model.Position;
 import mazequest.strategy.ChaseMovement;
 import mazequest.strategy.RandomMovement;
 
-/** Parses text layouts and builds Level instances. */
+// Parses text layouts and builds Level instances.
 public class LevelLoader {
     private static final int CHASE_GHOST_MODULO = 2;
 
