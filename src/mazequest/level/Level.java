@@ -11,7 +11,7 @@ import mazequest.model.Maze;
 import mazequest.model.Player;
 import mazequest.model.Position;
 
-/** One playable level: a maze, a player, ghosts, and items. */
+/** Playable level aggregating maze, entities, and items. */
 public class Level {
     private final Maze maze;
     private final Player player;
@@ -25,13 +25,6 @@ public class Level {
         this.items = new ArrayList<>(Objects.requireNonNull(items, "items"));
     }
 
-    /**
-     * Returns the item at the given position that has not been collected yet.
-     * 
-     * @param position the position to check (must not be null)
-     * @return an Optional containing the uncollected item, or empty if no item exists
-     * @throws NullPointerException if position is null
-     */
     public Optional<Item> getItemAt(Position position) {
         Objects.requireNonNull(position, "position");
         for (Item item : items) {
@@ -51,11 +44,7 @@ public class Level {
     }
 
     public Maze getMaze() { return maze; }
-
     public Player getPlayer() { return player; }
-
-    /** A read-only view: the list cannot be changed from outside. */
     public List<Ghost> getGhosts() { return Collections.unmodifiableList(ghosts); }
-
     public List<Item> getItems() { return Collections.unmodifiableList(items); }
 }

@@ -14,11 +14,7 @@ import mazequest.model.Maze;
 import mazequest.model.Player;
 import mazequest.model.Position;
 
-/**
- * A text-only front end. It shows the same model through the same controller
- * as a graphical view would, which demonstrates that the game rules do not
- * depend on any user interface. Keys: w a s d to move, r to restart, q to quit.
- */
+/** Text-based UI: w/a/s/d to move, r to restart, q to quit. */
 public class ConsoleApp {
 
     public static void main(String[] args) {
@@ -27,13 +23,12 @@ public class ConsoleApp {
             List<String> layout = new LevelLoader().readLayout(path);
             run(new GameController(layout), new Scanner(System.in));
         } catch (LevelLoadException e) {
-            System.err.println("Cannot start the game: " + e.getMessage());
+            System.err.println("Cannot start: " + e.getMessage());
             System.exit(1);
         }
     }
 
-    private static void run(GameController game, Scanner in)
-            throws LevelLoadException {
+    private static void run(GameController game, Scanner in) throws LevelLoadException {
         while (true) {
             System.out.println(render(game.getLevel()));
             System.out.println("Score: " + game.getPlayerScore()
@@ -55,7 +50,6 @@ public class ConsoleApp {
         }
     }
 
-    /** Draws the board: walls, items, ghosts, and the player on top. */
     static String render(Level level) {
         char[][] grid = initializeGrid(level.getMaze());
         drawItems(grid, level.getItems());
@@ -64,12 +58,6 @@ public class ConsoleApp {
         return gridToString(grid);
     }
 
-    /**
-     * Creates a grid initialized with walls and paths.
-     * 
-     * @param maze the maze to render
-     * @return a 2D character array with '#' for walls and '.' for paths
-     */
     private static char[][] initializeGrid(Maze maze) {
         char[][] grid = new char[maze.getRows()][maze.getCols()];
         for (int r = 0; r < maze.getRows(); r++) {
@@ -80,12 +68,6 @@ public class ConsoleApp {
         return grid;
     }
 
-    /**
-     * Draws all uncollected items on the grid.
-     * 
-     * @param grid the grid to draw on
-     * @param items the items to render
-     */
     private static void drawItems(char[][] grid, List<Item> items) {
         for (Item item : items) {
             if (!item.isCollected()) {
@@ -94,34 +76,16 @@ public class ConsoleApp {
         }
     }
 
-    /**
-     * Draws all ghosts on the grid.
-     * 
-     * @param grid the grid to draw on
-     * @param ghosts the ghosts to render
-     */
     private static void drawGhosts(char[][] grid, List<Ghost> ghosts) {
         for (Ghost ghost : ghosts) {
             put(grid, ghost.getPosition(), ghost.getSymbol());
         }
     }
 
-    /**
-     * Draws the player on the grid (drawn last so it appears on top).
-     * 
-     * @param grid the grid to draw on
-     * @param player the player to render
-     */
     private static void drawPlayer(char[][] grid, Player player) {
         put(grid, player.getPosition(), player.getSymbol());
     }
 
-    /**
-     * Converts a 2D character grid to a string representation.
-     * 
-     * @param grid the grid to convert
-     * @return string with each row on a separate line
-     */
     private static String gridToString(char[][] grid) {
         StringBuilder sb = new StringBuilder();
         for (char[] row : grid) {
@@ -130,13 +94,6 @@ public class ConsoleApp {
         return sb.toString();
     }
 
-    /**
-     * Places a character symbol at the specified position on the grid.
-     * 
-     * @param grid the grid to modify
-     * @param position the position to place the symbol
-     * @param symbol the character to place
-     */
     private static void put(char[][] grid, Position position, char symbol) {
         grid[position.getRow()][position.getCol()] = symbol;
     }

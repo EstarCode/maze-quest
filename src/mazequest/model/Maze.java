@@ -3,11 +3,9 @@ package mazequest.model;
 import java.util.ArrayList;
 import java.util.List;
 
-/** The grid of walls and open paths. It decides whether a cell can be entered. */
+/** Grid topology: walls and walkable paths. */
 public class Maze {
-    /** Order used when neighbors are listed and when distances are tied. */
-    private static final Direction[] ORDER =
-            {Direction.UP, Direction.LEFT, Direction.DOWN, Direction.RIGHT};
+    private static final Direction[] ORDER = {Direction.UP, Direction.LEFT, Direction.DOWN, Direction.RIGHT};
 
     private final int rows;
     private final int cols;
@@ -19,7 +17,7 @@ public class Maze {
         }
         for (boolean[] row : walls) {
             if (row.length != walls[0].length) {
-                throw new IllegalArgumentException("All rows of the maze must have the same length.");
+                throw new IllegalArgumentException("All rows must have the same length.");
             }
         }
         this.rows = walls.length;
@@ -31,7 +29,6 @@ public class Maze {
     }
 
     public int getRows() { return rows; }
-
     public int getCols() { return cols; }
 
     public boolean isInside(Position position) {
@@ -51,7 +48,6 @@ public class Maze {
         return !isWalkable(row, col);
     }
 
-    /** Walkable neighbors in the order up, left, down, right. */
     public List<Position> getWalkableNeighbors(Position position) {
         List<Position> result = new ArrayList<>();
         for (Direction d : ORDER) {

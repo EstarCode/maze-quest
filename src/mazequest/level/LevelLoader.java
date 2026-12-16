@@ -18,39 +18,22 @@ import mazequest.model.Position;
 import mazequest.strategy.ChaseMovement;
 import mazequest.strategy.RandomMovement;
 
-/** Reads a text layout, validates it, and builds a Level. */
+/** Parses text layouts and builds Level instances. */
 public class LevelLoader {
-    /** For legacy 'G' ghost format: even-indexed ghosts chase, odd-indexed ghosts move randomly. */
     private static final int CHASE_GHOST_MODULO = 2;
 
     public List<String> readLayout(String path) throws LevelLoadException {
         try {
             return Files.readAllLines(Paths.get(path), StandardCharsets.UTF_8);
         } catch (IOException e) {
-            throw new LevelLoadException(
-                    "The layout file could not be read: " + path, e);
+            throw new LevelLoadException("Cannot read layout: " + path, e);
         }
     }
 
-    /**
-     * Loads a level from the given layout with random ghost behavior.
-     * 
-     * @param layout the level layout lines
-     * @return the loaded level
-     * @throws LevelLoadException if the layout is invalid
-     */
     public Level load(List<String> layout) throws LevelLoadException {
         return load(layout, null);
     }
 
-    /**
-     * Loads a level from the given layout with deterministic or random ghost behavior.
-     * 
-     * @param layout the level layout lines
-     * @param seed the random seed for reproducible behavior, or null for random
-     * @return the loaded level
-     * @throws LevelLoadException if the layout is invalid
-     */
     public Level load(List<String> layout, Long seed) throws LevelLoadException {
         validate(layout);
         int rows = layout.size();
@@ -66,32 +49,17 @@ public class LevelLoader {
                 Position p = new Position(r, c);
                 char ch = layout.get(r).charAt(c);
                 switch (ch) {
-                    case '#': 
-                        walls[r][c] = true; 
-                        break;
-                    case 'P': 
-                        player = new Player(p); 
-                        break;
-                    case 'C':
-                        ghosts.add(new Ghost(p, new ChaseMovement()));
-                        break;
-                    case 'R':
-                        ghosts.add(new Ghost(p, new RandomMovement(random)));
-                        break;
+                    case '#': walls[r][c] = true; break;
+                    case 'P': player = new Player(p); break;
+                    case 'C': ghosts.add(new Ghost(p, new ChaseMovement())); break;
+                    case 'R': ghosts.add(new Ghost(p, new RandomMovement(random))); break;
                     case 'G':
-                        // Legacy format: alternate between chase and random
                         MovementStrategy strategy = (ghosts.size() % CHASE_GHOST_MODULO == 0)
                                 ? new ChaseMovement() : new RandomMovement(random);
                         ghosts.add(new Ghost(p, strategy));
                         break;
-                    case 'o': 
-                        items.add(new Coin(p)); 
-                        break;
-                    case '*': 
-                        items.add(new Gem(p)); 
-                        break;
-                    default: 
-                        break; // '.' is an open path
+                    case 'o': items.add(new Coin(p)); break;
+                    case '*': items.add(new Gem(p)); break;
                 }
             }
         }
@@ -100,29 +68,24 @@ public class LevelLoader {
 
     private void validate(List<String> layout) throws LevelLoadException {
         if (layout == null || layout.isEmpty()) {
-            throw new LevelLoadException("The layout is empty.");
+            throw new LevelLoadException("Layout is empty.");
         }
         int cols = layout.get(0).length();
         int players = 0, ghosts = 0, items = 0;
         for (int r = 0; r < layout.size(); r++) {
             String line = layout.get(r);
             if (line.length() != cols) {
-                throw new LevelLoadException("Row " + (r + 1)
-                        + " has a different length from row 1.");
+                throw new LevelLoadException("Row " + (r + 1) + " length mismatch.");
             }
             for (int c = 0; c < cols; c++) {
                 char ch = line.charAt(c);
-                String where = "row " + (r + 1) + ", column " + (c + 1);
+                String where = "row " + (r + 1) + ", col " + (c + 1);
                 if ("#.PCRGo*".indexOf(ch) < 0) {
-                    throw new LevelLoadException(
-                            "Unknown character '" + ch + "' at " + where + ".");
+                    throw new LevelLoadException("Unknown char '" + ch + "' at " + where);
                 }
-                boolean border = r == 0 || r == layout.size() - 1
-                        || c == 0 || c == cols - 1;
+                boolean border = r == 0 || r == layout.size() - 1 || c == 0 || c == cols - 1;
                 if (border && ch != '#') {
-                    throw new LevelLoadException(
-                            "The outer boundary must be made of walls ("
-                            + where + ").");
+                    throw new LevelLoadException("Boundary must be walls (" + where + ")");
                 }
                 if (ch == 'P') players++;
                 if (ch == 'G' || ch == 'C' || ch == 'R') ghosts++;
@@ -130,16 +93,13 @@ public class LevelLoader {
             }
         }
         if (players != 1) {
-            throw new LevelLoadException("The layout must contain exactly one "
-                    + "player start (P), but has " + players + ".");
+            throw new LevelLoadException("Must have exactly one player (P), found " + players);
         }
         if (ghosts < 1) {
-            throw new LevelLoadException(
-                    "The layout must contain at least one ghost (G, C, or R).");
+            throw new LevelLoadException("Must have at least one ghost (G/C/R)");
         }
         if (items < 1) {
-            throw new LevelLoadException(
-                    "The layout must contain at least one item (o or *).");
+            throw new LevelLoadException("Must have at least one item (o/*)");
         }
     }
 }

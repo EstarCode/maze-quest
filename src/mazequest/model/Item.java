@@ -1,6 +1,6 @@
 package mazequest.model;
 
-/** A collectible item. Subclasses define the effect of collecting it. */
+/** Collectible item with configurable effect. */
 public abstract class Item extends GameEntity {
     private boolean collected;
 
@@ -8,7 +8,6 @@ public abstract class Item extends GameEntity {
         super(position);
     }
 
-    /** Applies the effect once and marks the item as collected. */
     public final void collect(Player player) {
         if (collected) return;
         applyEffect(player);

@@ -7,11 +7,7 @@ import mazequest.model.MovementStrategy;
 import mazequest.model.Player;
 import mazequest.model.Position;
 
-/**
- * Moves to the walkable neighbor with the smallest Manhattan distance to the player.
- * Ties are broken in the order up, left, down, right, because the neighbors are
- * listed in that order and only a strictly smaller distance replaces the best cell.
- */
+/** Greedy chase: moves toward player using Manhattan distance. */
 public class ChaseMovement implements MovementStrategy {
     @Override
     public Position nextPosition(Ghost ghost, Maze maze, Player player) {
